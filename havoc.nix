@@ -61,15 +61,10 @@ in
   };
 
   # Enable the X11 windowing system.
-  # services.xserver.enable = true;
+  services.xserver.enable = true;
   # # Enable the XFCE Desktop Environment.
-  #  services.xserver.displayManager.lightdm.enable = true;
-  #  services.xserver.desktopManager.xfce.enable = true;
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
-  # Enable KDE applications
-  programs.kdeconnect.enable = true;
-  
+  services.xserver.displayManager.lightdm.enable = true;
+  services.xserver.desktopManager.xfce.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -167,7 +162,7 @@ in
    pkgs.bat-extras.core
    pkgs.git
    pkgs.python314
-   pkgs.python313Packages.uv
+   pkgsUnstable.uv
    pkgs.curl
    pkgs.docker
    pkgs.docker-compose
@@ -187,11 +182,18 @@ in
    pkgs.nerd-fonts.fira-code
    pkgs.nerd-fonts.jetbrains-mono
    pkgs.nerd-fonts.fira-code
-   pkgs.Nordic
-   pkgs.whitesur-kde
-   pkgs.whitesur-cursors
-   pkgs.whitesur-gtk-theme
+   pkgs.everforest-gtk-theme
+   pkgs.everforest-cursors
    pkgs.whitesur-icon-theme
+   pkgs.xfce4-panel
+   pkgs.xfce4-whiskermenu-plugin
+   pkgs.xfce4-pulseaudio-plugin
+   pkgs.xfce4-battery-plugin
+   pkgs.xfce4-notifyd
+   pkgs.xfce4-screenshooter
+   pkgs.xfce4-taskmanager
+   pkgs.thunar
+   pkgs.xfconf
   ];
 
 

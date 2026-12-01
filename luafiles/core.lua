@@ -6,58 +6,37 @@ return {
 	------------------------------------------------------------------
 	{
 		{
-			"AlexvZyl/nordic.nvim",
+			"neanias/everforest-nvim",
+			name = "everforest",
+			main = "everforest",
 			lazy = false,
 			priority = 1000,
 
-			config = function()
-				require("nordic").setup({
-					-- Reduce blue for a softer, neutral palette.
-					reduced_blue = true,
+			opts = {
+				background = "hard",
+				transparent_background_level = 1,
 
-					-- Keep a solid charcoal background.
-					transparent = {
-						bg = false,
-						float = false,
-					},
+				italics = true,
 
-					-- Avoid bright borders and distracting emphasis.
-					bright_border = false,
-					bold_keywords = true,
-					italic_comments = true,
+				disable_italic_comments = true,
 
-					-- Subtle cursorline for tracking your current line.
-					cursorline = {
-						bold = false,
-						bold_number = true,
-						theme = "light",
-						blend = 0.85,
-					},
+				sign_column_background = "none",
 
-					-- Muted visual selection.
-					visual = {
-						bold = true,
-						bold_number = true,
-						theme = "light",
-						blend = 0.85,
-					},
+				ui_contrast = "low",
+				diagnostic_text_highlight = false,
+				diagnostic_virtual_text = "coloured",
+			},
 
-					-- Keep floating windows clean.
-					telescope = {
-						style = "flat",
-					},
-
-					noice = {
-						style = "flat",
-					},
-				})
+			config = function(_, opts)
+				require("everforest").setup(opts)
+				vim.cmd.colorscheme("everforest")
 			end,
 		},
 
 		{
 			"LazyVim/LazyVim",
 			opts = {
-				colorscheme = "nordic",
+				colorscheme = "everforest",
 			},
 		},
 	},
