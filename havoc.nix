@@ -180,8 +180,6 @@ in
    # Themes and fonts
    pkgs.nerd-fonts.jetbrains-mono
    pkgs.nerd-fonts.fira-code
-   pkgs.nerd-fonts.jetbrains-mono
-   pkgs.nerd-fonts.fira-code
    pkgs.everforest-gtk-theme
    pkgs.everforest-cursors
    pkgs.whitesur-icon-theme
