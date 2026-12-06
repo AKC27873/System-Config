@@ -136,9 +136,10 @@ in
   # nix search wget
 
   environment.systemPackages = with pkgs; [
-   pkgsUnstable.ghostty
+   pkgsUnstable.alacritty
+   pkgsUnstable.alacritty-theme
    pkgsUnstable.gh
-   pkgs.devenv
+   pkgsUnstable.devenv
    pkgs.bluez
    pkgs.blueman
    pkgsUnstable.tree-sitter
@@ -148,13 +149,10 @@ in
    pkgsUnstable.toybox
    pkgsUnstable.inetutils
    pkgs.openvpn
-   pkgsUnstable.gcc
    pkgsUnstable.jq
    pkgs.gnumake
    pkgs.ripgrep
    pkgs.fd
-   pkgs.nodejs_24
-   pkgs.devenv
    pkgsUnstable.binutils
    pkgs.glibc.dev
    pkgs.eza
@@ -167,19 +165,12 @@ in
    pkgs.bat
    pkgs.bat-extras.core
    pkgs.git
-   pkgs.python314
-   pkgs.python313Packages.uv
    pkgs.curl
-   pkgs.docker
-   pkgs.docker-compose
    pkgs.discord
    pkgs.spotify
    pkgs.virtio-win
    pkgs.qemu
    pkgs.OVMF
-   pkgsUnstable.rustup
-   pkgsUnstable.go
-   pkgsUnstable.tinygo
    pkgsUnstable.lld
    pkgs.starship
 
