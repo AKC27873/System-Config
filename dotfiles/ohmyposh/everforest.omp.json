@@ -1,0 +1,70 @@
+
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "console_title_template": "{{ .UserName }}@{{ .HostName }}",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#A7C080",
+          "template": "{{ .Path }}",
+          "properties": {
+            "style": "agnoster_short"
+          }
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#D3C6AA",
+          "template": " on {{ .HEAD }}{{ if .Working.Changed }}*{{ end }}",
+          "properties": {
+            "branch_icon": "",
+            "commit_icon": "@",
+            "fetch_status": true
+          }
+        },
+        {
+          "type": "go",
+          "style": "plain",
+          "foreground": "#7FBBB3",
+          "template": " via 🐹 {{ .Full }}"
+        },
+        {
+          "type": "rust",
+          "style": "plain",
+          "foreground": "#E69875",
+          "template": " via {{ .Full }}"
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "#DBBC7F",
+          "template": " via {{ .Full }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#A7C080",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#E67E80{{ end }}"
+          ],
+          "template": "❯"
+        }
+      ]
+    }
+  ]
+}
+
