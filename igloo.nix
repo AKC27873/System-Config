@@ -98,12 +98,8 @@ in
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
-  fonts.packages = with pkgs; [
-	  nerd-fonts.fira-code
-		  nerd-fonts.droid-sans-mono
-		  nerd-fonts.noto
-		  nerd-fonts.hack
-		  nerd-fonts.ubuntu
+ fonts.packages = with pkgs; [
+	  nerd-fonts.jetbrains-mono 
   ];
 
 
@@ -136,8 +132,7 @@ in
   # nix search wget
 
   environment.systemPackages = with pkgs; [
-   pkgsUnstable.alacritty
-   pkgsUnstable.alacritty-theme
+   pkgsUnstable.kitty
    pkgsUnstable.gh
    pkgsUnstable.devenv
    pkgs.bluez
@@ -175,8 +170,6 @@ in
    pkgs.starship
 
    # Themes and fonts
-   pkgs.nerd-fonts.jetbrains-mono
-   pkgs.nerd-fonts.fira-code
    pkgs.everforest-gtk-theme
    pkgs.everforest-cursors
    pkgs.whitesur-icon-theme
