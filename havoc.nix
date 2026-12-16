@@ -126,10 +126,14 @@ in
   # nix search wget
 
   environment.systemPackages = with pkgs; [
-   pkgsUnstable.alacritty
-   pkgsUnstable.alacritty-theme
+   pkgsUnstable.ghostty
    pkgsUnstable.gh
    pkgsUnstable.devenv
+   pkgsUnstable.nodejs
+   pkgsUnstable.python3
+   pkgsUnstable.rustup
+   pkgsUnstable.go
+   pkgsUnstable.gcc
    pkgs.bluez
    pkgs.blueman
    pkgsUnstable.tree-sitter
