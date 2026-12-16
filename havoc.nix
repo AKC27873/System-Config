@@ -129,6 +129,7 @@ in
    pkgsUnstable.ghostty
    pkgsUnstable.gh
    pkgsUnstable.devenv
+   pkgsUnstable.bun
    pkgsUnstable.nodejs
    pkgsUnstable.python3
    pkgsUnstable.rustup
