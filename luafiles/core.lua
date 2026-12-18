@@ -6,54 +6,40 @@ return {
 	------------------------------------------------------------------
 	{
 		{
-			"rose-pine/neovim",
-			name = "rose-pine",
-			priority = 1000,
+			"neanias/everforest-nvim",
+			name = "everforest",
+			main = "everforest",
 			lazy = false,
+			priority = 1000,
 
 			opts = {
-				variant = "main",
-				dark_variant = "main",
+				background = "hard",
+				transparent_background_level = 1,
 
-				dim_inactive_windows = false,
+				italics = true,
 
-				extend_background_behind_borders = true,
+				disable_italic_comments = true,
 
-				enable = {
-					terminal = true,
-					legacy_highlights = true,
-					migrations = true,
-				},
+				sign_column_background = "none",
 
-				styles = {
-					bold = true,
-					italic = false,
-					transparency = false,
-				},
-
-				highlight_groups = {
-					Comment = { italic = true },
-
-					CursorLine = { bg = "overlay" },
-					LineNr = { fg = "muted" },
-					CursorLineNr = { fg = "rose", bold = true },
-
-					Visual = { bg = "highlight_med" },
-
-					Function = { fg = "foam", bold = true },
-					Keyword = { fg = "iris" },
-					Type = { fg = "gold" },
-					String = { fg = "foam" },
-				},
+				ui_contrast = "low",
+				diagnostic_text_highlight = false,
+				diagnostic_virtual_text = "coloured",
 			},
 
 			config = function(_, opts)
-				require("rose-pine").setup(opts)
-				vim.cmd.colorscheme("rose-pine")
+				require("everforest").setup(opts)
+				vim.cmd.colorscheme("everforest")
 			end,
 		},
-	},
 
+		{
+			"LazyVim/LazyVim",
+			opts = {
+				colorscheme = "everforest",
+			},
+		},
+	},
 	{
 		"nvim-lualine/lualine.nvim",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
