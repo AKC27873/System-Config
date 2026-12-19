@@ -5,53 +5,64 @@ return {
 	-- UI / Appearance
 	------------------------------------------------------------------
 	{
-		{
-			"rose-pine/neovim",
-			name = "rose-pine",
-			priority = 1000,
-			lazy = false,
+		"rose-pine/neovim",
+		name = "rose-pine",
+		lazy = false,
+		priority = 1000,
 
-			opts = {
+		config = function()
+			require("rose-pine").setup({
 				variant = "main",
 				dark_variant = "main",
 
 				dim_inactive_windows = false,
-
 				extend_background_behind_borders = true,
-
-				enable = {
-					terminal = true,
-					legacy_highlights = true,
-					migrations = true,
-				},
 
 				styles = {
 					bold = true,
-					italic = false,
+					italic = true,
 					transparency = false,
 				},
 
-				highlight_groups = {
-					Comment = { italic = true },
+				groups = {
+					border = "highlight_med",
+					link = "iris",
+					panel = "surface",
 
-					CursorLine = { bg = "overlay" },
+					error = "love",
+					hint = "iris",
+					info = "foam",
+					warn = "gold",
+				},
+
+				highlight_groups = {
+					-- Editor
+					Normal = { bg = "base" },
+					NormalFloat = { bg = "surface" },
+					FloatBorder = { fg = "muted", bg = "surface" },
+
+					-- Subtle Gambit-inspired accents
+					Function = { fg = "iris", bold = true },
+					Keyword = { fg = "love" },
+					Type = { fg = "rose" },
+					String = { fg = "foam" },
+					Comment = { fg = "muted", italic = true },
+
+					-- UI
+					CursorLine = { bg = "highlight_low" },
+					Visual = { bg = "highlight_med" },
 					LineNr = { fg = "muted" },
 					CursorLineNr = { fg = "rose", bold = true },
 
-					Visual = { bg = "highlight_med" },
-
-					Function = { fg = "foam", bold = true },
-					Keyword = { fg = "iris" },
-					Type = { fg = "gold" },
-					String = { fg = "foam" },
+					Pmenu = { bg = "surface" },
+					PmenuSel = { bg = "highlight_med" },
+					Search = { bg = "highlight_med", fg = "text" },
+					IncSearch = { bg = "rose", fg = "base" },
 				},
-			},
+			})
 
-			config = function(_, opts)
-				require("rose-pine").setup(opts)
-				vim.cmd.colorscheme("rose-pine")
-			end,
-		},
+			vim.cmd.colorscheme("rose-pine")
+		end,
 	},
 	{
 		"nvim-lualine/lualine.nvim",
