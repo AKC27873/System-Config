@@ -170,8 +170,9 @@ in
    pkgs.starship
 
    # Themes and fonts
-   pkgs.everforest-gtk-theme
-   pkgs.everforest-cursors
+   pkgs.orchis-theme
+   pkgs.rose-pine-cursor
+   pkgs.rose-pine-icon-theme
    pkgs.whitesur-icon-theme
    pkgs.xfce4-panel
    pkgs.xfce4-whiskermenu-plugin
